@@ -86,9 +86,6 @@ def format_result(result, config=None, show_explanation: bool = True) -> str:
         lines.append(f"        Domain match:                   {b.domain_match_score:.3f}")
         lines.append(f"        Experience fit:                 {b.experience_fit_score:.3f}")
 
-    if b.penalty > 0:
-        lines.append(f"        Penalty:                        -{b.penalty:.3f}")
-
     # Why this result — one concise line
     lines.append("")
     lines.append("      \033[92mWhy this result:\033[0m")

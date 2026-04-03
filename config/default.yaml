@@ -14,5 +14,3 @@ weights:
   experience_fit: 0.10
   location_match: 0.08
   domain_match: 0.05
-  missing_skill_penalty: 0.30
-  negation_penalty: 0.20

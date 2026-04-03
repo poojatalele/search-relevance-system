@@ -111,38 +111,6 @@ def compute_domain_match(doc: SearchDocument, query: ParsedQuery) -> float:
     return 0.0
 
 
-def compute_exact_skill_bonus(doc: SearchDocument, query: ParsedQuery, weights: ScoringWeights) -> float:
-    """Bonus for each exact skill match."""
-    if not query.required_skills:
-        return 0.0
-    doc_skills = set(doc.structured.canonical_skills)
-    matches = sum(1 for s in query.required_skills if s in doc_skills)
-    return min(matches * weights.exact_skill_bonus, weights.max_skill_bonus)
-
-
-def compute_penalty(doc: SearchDocument, query: ParsedQuery, weights: ScoringWeights) -> float:
-    """Penalty for missing must-have skills or matching exclusion patterns."""
-    penalty = 0.0
-
-    # Missing must-have skill penalty
-    if query.required_skills:
-        doc_skills = set(doc.structured.canonical_skills)
-        for skill in query.required_skills:
-            if skill not in doc_skills:
-                penalty += weights.missing_skill_penalty
-                break  # Apply once, not per skill
-
-    # Exclusion pattern penalty
-    if query.excluded_patterns:
-        doc_text = doc.rich_text.lower()
-        for pattern in query.excluded_patterns:
-            if pattern.lower() in doc_text:
-                penalty += weights.negation_penalty
-                break
-
-    return penalty
-
-
 def score_document(
     doc: SearchDocument,
     query: ParsedQuery,
@@ -158,7 +126,7 @@ def score_document(
     location_match = compute_location_match(doc, query)
     experience_fit = compute_experience_fit(doc, query)
     domain_match = compute_domain_match(doc, query)
-    penalty = compute_penalty(doc, query, weights)
+    
 
     raw_score = (
         weights.reranker * reranker_normalized
@@ -167,10 +135,9 @@ def score_document(
         + weights.location_match * location_match
         + weights.domain_match * domain_match
         + weights.experience_fit * experience_fit
-        - penalty
     )
 
-    # Normalize to 0-1 range (clamp since penalty can push below 0)
+    # Clamp to 0-1 range
     final_score = max(0.0, min(1.0, raw_score))
 
     breakdown = ScoreBreakdown(
@@ -180,8 +147,6 @@ def score_document(
         location_match_score=location_match,
         experience_fit_score=experience_fit,
         domain_match_score=domain_match,
-        bonus=0.0,
-        penalty=penalty,
     )
 
     return final_score, breakdown

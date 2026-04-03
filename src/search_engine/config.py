@@ -26,8 +26,6 @@ class ScoringWeights:
     experience_fit: float = 0.10
     location_match: float = 0.08
     domain_match: float = 0.05
-    missing_skill_penalty: float = 0.30
-    negation_penalty: float = 0.20
 
 
 @dataclass

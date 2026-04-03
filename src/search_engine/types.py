@@ -74,8 +74,6 @@ class ScoreBreakdown:
     location_match_score: float = 0.0
     experience_fit_score: float = 0.0
     domain_match_score: float = 0.0
-    bonus: float = 0.0
-    penalty: float = 0.0
 
 
 @dataclass

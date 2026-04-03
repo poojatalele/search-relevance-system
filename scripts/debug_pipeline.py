@@ -396,8 +396,6 @@ def trace_structured_scoring(parsed, reranked, config):
         compute_location_match,
         compute_experience_fit,
         compute_domain_match,
-        compute_exact_skill_bonus,
-        compute_penalty,
         score_document,
         generate_explanation,
     )
@@ -413,9 +411,6 @@ def trace_structured_scoring(parsed, reranked, config):
     kv("location_match weight", w.location_match)
     kv("domain_match weight", w.domain_match)
     kv("experience_fit weight", w.experience_fit)
-    kv("exact_skill_bonus", f"{w.exact_skill_bonus} per skill (max {w.max_skill_bonus})")
-    kv("missing_skill_penalty", w.missing_skill_penalty)
-    kv("negation_penalty", w.negation_penalty)
 
     substep("Query constraints used for scoring")
     kv("required_skills", parsed.required_skills)
@@ -500,21 +495,12 @@ def trace_structured_scoring(parsed, reranked, config):
             kv("domain match", f"{domain_score:.2f} (no domain constraint)")
         kv("domain contribution", f"{w.domain_match} x {domain_score:.2f} = {w.domain_match * domain_score:.4f}")
 
-        # Bonus
-        bonus = compute_exact_skill_bonus(doc, parsed, w)
-        kv("exact skill bonus", f"+{bonus:.2f}")
-
-        # Penalty
-        penalty = compute_penalty(doc, parsed, w)
-        kv("penalty", f"-{penalty:.2f}")
-
         # Final
         final, breakdown = score_document(doc, parsed, reranker_score, w)
         _print()
         kv(f"{BOLD}FINAL SCORE{RESET}", f"{w.reranker}*{sigmoid:.3f} + {w.skill_overlap}*{skill_score:.2f} + "
            f"{w.title_relevance}*{title_score:.2f} + {w.location_match}*{loc_score:.2f} + "
-           f"{w.domain_match}*{domain_score:.2f} + {w.experience_fit}*{exp_score:.2f} + "
-           f"{bonus:.2f} - {penalty:.2f} = {BOLD}{final:.4f}{RESET}")
+           f"{w.domain_match}*{domain_score:.2f} + {w.experience_fit}*{exp_score:.2f} = {BOLD}{final:.4f}{RESET}")
 
         # Explanation
         explanation = generate_explanation(doc, parsed, breakdown)
