@@ -248,3 +248,6 @@ search-relevance-system/
 - **Vague/intent queries** — "Engineering manager who still codes" produces neutral structured scores since no explicit skills or seniority are extracted. Ranking relies heavily on the reranker.
 - **Niche skills** — Skills not in the ~200-entry alias dictionary (e.g., WASM, WebGPU) are invisible to structured scoring; only the dense arm and BM25 can match them.
 - **Single location** — The parser captures only one location per query; "Bangalore or Pune" matches only the first.
+
+[Approach Document](https://docs.google.com/document/d/1ven66VxE5fVAzTheBGglqWa7R9d8lGwKQlb93yjor4s/edit?usp=sharing)
+[Flow Chart](https://miro.com/online-whiteboard/board/uXjVGn0jpO8=/?boardAccessToken=XrTHKxEP5ppFFTbCyKrfpAX9apPh7ve0)
