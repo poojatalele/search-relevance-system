@@ -1,0 +1,6 @@
+rerank_depth: 100
+final_top_k: 20
+
+weights:
+  skill_overlap: 0.18
+  domain_match: 0.12

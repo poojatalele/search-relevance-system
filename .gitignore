@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data files
+data/raw/
+data/processed/
+data/indices/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+Candidates and Jobs.xlsx - candidate dump 1.csv
+Candidates and Jobs.xlsx - candidate dump 2.csv
+Candidates and Jobs.xlsx - Jobs.csv

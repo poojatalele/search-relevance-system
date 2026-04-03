@@ -1,0 +1,6 @@
+rerank_depth: 50
+final_top_k: 20
+
+weights:
+  skill_overlap: 0.22
+  title_relevance: 0.15

@@ -1,0 +1,18 @@
+embedding_model: "all-mpnet-base-v2"
+embedding_dim: 768
+reranker_model: "cross-encoder/ms-marco-MiniLM-L-12-v2"
+rerank_depth: 50
+final_top_k: 20
+bm25_top_n: 100
+dense_top_n: 100
+rrf_k: 60
+
+weights:
+  reranker: 0.40
+  skill_overlap: 0.22
+  title_relevance: 0.15
+  experience_fit: 0.10
+  location_match: 0.08
+  domain_match: 0.05
+  missing_skill_penalty: 0.30
+  negation_penalty: 0.20
